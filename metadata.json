@@ -1,0 +1,6 @@
+{
+  "name": "BitCam",
+  "description": "Lightweight, offline-first native Android camera app with Pro manual controls, video options, Pixel Retro mode, and hardware-aware feature detection optimized for low-end devices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

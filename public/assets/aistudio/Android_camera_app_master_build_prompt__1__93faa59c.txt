@@ -1,0 +1,106 @@
+Android camera app: master build prompt
+
+Copy everything below into your coding tool. Attach your screenshots and the pixel camera logo with it.
+
+Role and goal
+
+Build a native Android camera app, installable as an APK. Use the attached screenshots as the reference for layout and behaviour. Use your own icons and name, with no Samsung, Bixby or Snapchat branding. Every visible control must work. No placeholders, fake toggles or mock data.
+
+Stack
+
+- Kotlin and Jetpack Compose.
+- CameraX for preview, photo and video. Camera2 (or Camera2 interop) for manual controls, RAW and high frame rates.
+- Minimum Android 12 (API 31).
+- GitHub Actions workflow that builds and uploads the APK.
+
+Hardware rule
+
+On first launch, read CameraCharacteristics for every camera: lenses, hardware level, manual sensor, RAW, resolutions, frame rates, stabilisation and dynamic range. Show only what the phone supports. If a mode or setting is unsupported, hide it and list the reason on a Device support screen. Never upscale or interpolate and label it as native.
+
+Look
+
+- Pure black background, white text, blue for switches, yellow for active manual values.
+- Settings rows grouped in dark grey rounded cards.
+- App icon: the attached pixel art camera, unchanged, on black, scaled with nearest neighbour so the pixels stay sharp. Include an adaptive icon.
+
+Main screen
+
+- Top bar: settings, flash, timer, aspect ratio, resolution, filters. In video modes: resolution and FPS, mic, stabilisation, HDR, Log.
+- Viewfinder: 3x3 grid, level indicator, histogram, stereo audio meter, tap to focus, long press to lock focus and exposure, pinch to zoom.
+- Zoom chips for the lenses that exist (such as UW, W, 3x).
+- Bottom: last shot thumbnail, shutter or record button, camera flip.
+- Mode carousel: Portrait, Photo, Video, More. Swipe to switch. The + in More lets the user reorder modes.
+
+Modes
+
+- Photo: auto capture, burst on shutter swipe, scene detection.
+- Video: pause, resume, snapshot while recording.
+- Portrait and Portrait Video: on-device segmentation with adjustable background blur.
+- Night: multi-frame capture, alignment and noise reduction.
+- Pro: ISO, shutter speed, EV, manual focus, white balance in Kelvin, metering. Each has a ruler dial and an Auto button.
+- Pro Video: the Pro controls during recording, plus mic source and level.
+- Expert RAW: DNG plus JPEG.
+- Food: movable focus circle with outer blur and warmth slider.
+- Panorama: guided sweep with stitching.
+- Single Take: one recording of up to 10 seconds that yields best stills and a short clip.
+- Slow Motion and Super Slow-mo: only at frame rates the sensor exposes.
+- Hyperlapse: selectable speed with stabilisation.
+- Director’s View and Dual Rec: front and rear together, only if concurrent cameras are supported.
+
+Video and audio options
+
+- Codec: H.264 (most compatible) or HEVC.
+- High bitrate switch.
+- 10-bit HDR where supported (Android 13 or later).
+- Log: a flat tone curve, only where the camera allows a custom curve. Call it Flat if it is not a true log profile. Include a preview LUT.
+- Zoom-in mic, 360 audio (only with supported hardware), and keep other audio playing while recording.
+
+Settings
+
+- Smart: scan QR codes, scene detection, shot suggestions.
+- Photos: Auto HDR, HEIF, shutter swipe action, watermark, picture format.
+- Videos: HEVC, stabilisation, audio playback.
+- General: grid and level, location tags (off by default), save selfies as previewed, swipe up or down to switch cameras, shooting methods (volume key, floating shutter, palm gesture), settings to keep, save to SD card.
+- Other: permissions, reset settings, about, contact.
+
+Quality rules
+
+- Save through MediaStore to DCIM.
+- Ask for each permission only when needed and handle refusal.
+- Keep capture and processing off the main thread.
+- Survive rotation, calls, backgrounding, low storage and overheating without corrupting files.
+- No ads, analytics or network access.
+
+Build order
+
+Finish and test each phase on a real phone before starting the next. After each, give me the APK and say what works, what does not and why.
+
+1. Preview, Photo, Video, gallery thumbnail, settings.
+2. Pro, Pro Video, grid, level, histogram, audio meter.
+3. Night, Portrait, Food, QR.
+4. Expert RAW, Slow Motion, Hyperlapse, Panorama.
+5. Single Take, Portrait Video, Dual Rec, HDR, Log.
+
+Start with phase 1. First ask me for my phone model.
+
+Extra modes
+
+Add these to the More screen. The hardware rule applies to all of them.
+
+- Time-lapse: selectable interval and total duration.
+- Long Exposure: frame stacking for light trails and smooth water.
+- Light Painting: the trail builds up live on screen.
+- Astro: tripod detection and stacked long exposures of the night sky.
+- Macro: close focus with a focus peaking overlay.
+- Document: edge detection, perspective correction and PDF export.
+- Sport: fast shutter, continuous focus and burst.
+- Bracket HDR: several exposures merged into one photo.
+- Double Exposure: blend two shots with an opacity slider.
+- Motion Photo: a still with a short clip around it.
+- Loop: a short clip that plays forward and backward.
+- Stop Motion: frame by frame capture with a ghost of the last frame.
+- Super Steady: stronger video stabilisation with a tighter crop.
+- Teleprompter: scrolling script over the video preview.
+- Pixel Retro: low resolution, dithered photos in the style of the logo.
+
+Build these as phase 6, after phase 5 is tested.
