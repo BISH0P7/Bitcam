@@ -2,11 +2,9 @@ name: Android CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,9 +19,6 @@ jobs:
     name: Test, lint and build
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    env:
-      ANDROID_HOME: /usr/local/lib/android/sdk
-      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
     steps:
       - name: Check out source
@@ -35,30 +30,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # Use the SDK command-line tools already installed on GitHub's Ubuntu runner.
-      # Resolve the installed version dynamically (for example, 16.0 rather than assuming "latest").
-      - name: Locate Android SDK tools
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -d "$ANDROID_HOME/cmdline-tools"
-          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
-          if [ -z "$SDKMANAGER" ]; then
-            echo "::error::Android SDK command-line tools were not found."
-            exit 1
-          fi
-          echo "ANDROID_SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
-          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
-          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          "$SDKMANAGER" --version
-
-      - name: Accept Android SDK licenses
-        shell: bash
-        run: |
-          "$ANDROID_SDKMANAGER" --licenses < <(yes)
+      # v4 no longer requests Google's removed "tools" SDK package.
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
       - name: Install Android SDK Platform 37
-        run: "$ANDROID_SDKMANAGER" "platforms;android-37"
+        run: sdkmanager "platforms;android-37"
 
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
@@ -78,7 +57,7 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
-      - name: Set up Gradle and cache dependencies
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run unit tests
