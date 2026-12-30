@@ -1,5 +1,9 @@
 # BitCam
 
+<p align="center">
+  <img src="docs/bitcam-camera.jpg" alt="BitCam pixel-art camera logo" width="220" />
+</p>
+
 **A native Android camera built for control, clarity, and everyday use.**
 
 BitCam is an offline-first Android camera application focused on practical photography and video tools. It combines a Jetpack Compose interface with CameraX, manual camera controls, video options, a Pixel Retro mode, and device-aware capability detection.
@@ -13,7 +17,7 @@ BitCam is an offline-first Android camera application focused on practical photo
 - **Pro controls** with dedicated manual-control UI.
 - **Video options** through a focused advanced video screen.
 - **Pixel Retro mode** for a distinct capture style.
-- **Hardware-aware support** that checks device camera capabilities instead of assuming every device supports every feature.
+- **Hardware-aware support** that checks device camera capabilities instead of assuming every feature is supported.
 - **Offline-first approach** for core camera use.
 
 Actual availability of camera features depends on the device manufacturer, camera HAL, Android version, and supported CameraX capabilities.
@@ -47,17 +51,19 @@ BitCam/
 │   │   ├── test/                 # Local unit tests
 │   │   └── androidTest/          # Instrumented tests
 │   └── build.gradle.kts
+├── docs/
+│   └── bitcam-camera.jpg         # Project artwork
 ├── gradle/
-│   ├── libs.versions.toml        # Central dependency and plugin versions
+│   ├── libs.versions.toml
 │   └── wrapper/
-├── .github/workflows/            # Continuous integration
+├── .github/workflows/
 ├── build.gradle.kts
 └── settings.gradle.kts
 ```
 
 ## Requirements
 
-- Android Studio with support for the project's Android Gradle Plugin.
+- Android Studio compatible with the project's Android Gradle Plugin.
 - JDK 17 for the Gradle build.
 - Android SDK Platform 37 and the required SDK build tools.
 - A physical Android device is recommended for camera testing. Emulators may not expose the same camera capabilities as real hardware.
@@ -114,14 +120,7 @@ app/build/outputs/apk/debug/app-debug.apk
 
 GitHub Actions runs the Android verification workflow on pushes to `main`, pull requests targeting `main`, and manual dispatches.
 
-The workflow:
-
-1. Checks out the repository.
-2. Installs JDK 17 and the Android SDK.
-3. Creates the project-specific local debug keystore when it is not present (the existing Gradle signing configuration is left unchanged).
-4. Runs unit tests and Android lint.
-5. Builds the debug APK.
-6. Uploads the APK as a workflow artifact when all verification steps pass.
+The workflow checks out the source, installs JDK 17 and Android SDK Platform 37, prepares a local debug keystore when needed, runs unit tests and Android Lint, builds the debug APK, and uploads the APK as a workflow artifact when all verification steps pass.
 
 Open the **Actions** tab in GitHub to inspect a run and download its APK artifact. A green workflow means the configured checks completed successfully; it does not replace testing camera behavior on physical devices.
 
@@ -138,7 +137,7 @@ The repository includes an `.env.example` template for optional Gemini configura
 
 Camera hardware differs significantly between Android devices. Resolution, frame rates, manual exposure/focus, lens selection, stabilization, and other camera features are not guaranteed on every device. BitCam's hardware-aware capability checks are intended to help the app adapt to the device rather than promise unsupported controls.
 
-For meaningful validation, test capture, recording, permissions, orientation changes, and supported manual controls on the target physical devices.
+For meaningful validation, test capture, recording, permissions, orientation changes, and supported manual controls on target physical devices.
 
 ## Contributing
 
